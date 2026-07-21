@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Base behaviour shared by all collectible orbs: detect the player through
-// a trigger collider, apply an effect, then disable itself.
 [RequireComponent(typeof(Collider))]
 public abstract class Pickup : MonoBehaviour
 {

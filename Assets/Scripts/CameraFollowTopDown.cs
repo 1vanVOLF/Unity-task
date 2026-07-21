@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Put this on the Main Camera, tilted/rotated to look straight down (or at an
-// angle) over the level. It just keeps the camera centered above the player.
 public class CameraFollowTopDown : MonoBehaviour
 {
   public Transform Target;

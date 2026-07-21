@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Put this on a UI Image ("JoystickBackground") that has a child UI Image
-// ("JoystickHandle"). Both need "Raycast Target" enabled and the background
-// needs a Canvas Group / Image large enough to comfortably catch a thumb.
+
 [RequireComponent(typeof(RectTransform))]
 public class VirtualJoystick : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
 {

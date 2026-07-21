@@ -8,10 +8,7 @@ public class Game : MonoBehaviour
     IGameInput input;
     public PlayerController Player;
     public CameraFollowTopDown Cam;
-    public VirtualJoystick JoystickUI; // assign the on-screen joystick, leave empty on desktop-only builds
-
-    public Transform Goal;
-    public float GoalRadius = 1.5f;
+    public VirtualJoystick JoystickUI;
 
     public GameObject ButtonRetry;
     public GameObject TextWon;
@@ -19,8 +16,6 @@ public class Game : MonoBehaviour
     public GameObject TextPaused;
     public Text TextHealth;
     public Text TextScore;
-
-    public float RestartDelay = 1.5f; // gives the player a moment to see the "Lost" text
 
     bool isPaused;
     bool gameOver;
@@ -34,17 +29,17 @@ public class Game : MonoBehaviour
 
     void AssignPlayer()
     {
-        if(Player == null)
+        if (Player == null)
             Player = FindObjectOfType<PlayerController>();
-        if(Player == null)
+        if (Player == null)
             ErrorMissingComponent("player");
     }
 
     void AssignCamera()
     {
-        if(Cam == null)
+        if (Cam == null)
             Cam = FindObjectOfType<CameraFollowTopDown>();
-        if(Cam == null)
+        if (Cam == null)
             ErrorMissingComponent("camera");
 
         Cam.Target = Player.transform;
@@ -57,10 +52,10 @@ public class Game : MonoBehaviour
 
     void Update()
     {
-        if(input.IsPausePressed())
+        if (input.IsPausePressed())
             TogglePause();
 
-        if(isPaused || gameOver)
+        if (isPaused || gameOver)
             return;
 
         TextHealth.text = $"Health: {(int)Player.Health}";
@@ -68,10 +63,14 @@ public class Game : MonoBehaviour
 
         Player.Move(input.GetMovementVector());
 
-        if(Vector3.Distance(Player.transform.position, Goal.position) < GoalRadius)
-            Win();
-        else if(Player.Health <= 0f)
+        if (Player.Health <= 0f)
             Lose();
+    }
+
+    public void NotifyGoalReached()
+    {
+        if (!gameOver)
+            Win();
     }
 
     void TogglePause()
@@ -102,8 +101,7 @@ public class Game : MonoBehaviour
     {
         GameOver();
         TextLost.SetActive(true);
-        // Level restarts automatically once the player runs out of health.
-        Invoke(nameof(RestartLevel), RestartDelay);
+        ButtonRetry.SetActive(true);
     }
 
     void GameOver()

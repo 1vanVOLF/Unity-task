@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
   public float MoveSpeed = 5f;
-  public float Acceleration = 25f;   // how fast we reach MoveSpeed - keeps movement smooth
+  public float Acceleration = 25f; 
   public float SpeedBoostMultiplier = 1.8f;
 
   public float MaxHealth = 100f;
@@ -23,8 +23,7 @@ public class PlayerController : MonoBehaviour
     Health = MaxHealth;
   }
 
-  // Called every frame from Game.cs with a normalized 2D input vector:
-  // x = left/right, y = forward/back.
+
   public void Move(Vector2 direction)
   {
     direction = Vector2.ClampMagnitude(direction, 1f);
@@ -42,7 +41,6 @@ public class PlayerController : MonoBehaviour
     velocity = Vector3.MoveTowards(velocity, targetVelocity, Acceleration * Time.fixedDeltaTime);
     rigidBody.velocity = velocity;
 
-    // Face the movement direction, purely cosmetic, feel free to remove.
     if(desiredVelocity.sqrMagnitude > 0.01f)
     {
       Quaternion targetRot = Quaternion.LookRotation(desiredVelocity.normalized, Vector3.up);
@@ -56,7 +54,6 @@ public class PlayerController : MonoBehaviour
     if(damageSource == null)
       return;
 
-    //OnCollisionStay is called during the physics update, so use fixedDeltaTime
     Health = Mathf.Max(0f, Health - damageSource.DamagePerSecond * Time.fixedDeltaTime);
   }
 

@@ -1,8 +1,6 @@
 using UnityEngine;
 
-// High-level interface hides implementation details, making it easy to swap
-// or combine input systems/devices without touching game logic.
-// Movement is now 2D (top-down): x = left/right, y = forward/back.
+
 public interface IGameInput
 {
   //System actions
@@ -22,8 +20,7 @@ public class GameInputKeyboard : IGameInput
 
   public Vector2 GetMovementVector()
   {
-    // GetAxisRaw already supports both WASD and Arrow keys out of the box
-    // (see Project Settings > Input Manager, default "Horizontal"/"Vertical").
+
     float x = Input.GetAxisRaw("Horizontal");
     float y = Input.GetAxisRaw("Vertical");
     return new Vector2(x, y);
@@ -76,9 +73,7 @@ public class GameInputGyroscope : IGameInput
     if(!supported)
       return Vector2.zero;
 
-    // Input.acceleration reflects the device's tilt relative to gravity and is
-    // the standard, stable way to turn "tilting the phone" into a movement
-    // vector (it is fused from the same sensors the gyroscope uses).
+
     Vector3 tilt = Input.acceleration;
     Vector2 dir = new Vector2(tilt.x, tilt.y) * Sensitivity;
 
@@ -89,10 +84,6 @@ public class GameInputGyroscope : IGameInput
   }
 }
 
-// --- Adaptive composite: merges all available input methods ----------------
-// Priority: joystick (if actively touched) > gyroscope tilt > keyboard.
-// This lets the same build work in the Editor (keyboard) and on a phone
-// (joystick and/or gyroscope) without any manual switching.
 public class GameInputComposite : IGameInput
 {
   readonly GameInputKeyboard keyboard = new GameInputKeyboard();
